@@ -1,0 +1,28 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "collectif défense du portugais"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: autour.qmd
+        text: Qui sommes-nous
+      - href: news.qmd
+        text: Actualités
+      - href: actions.qmd
+        text: Actions
+      - href: constat.qmd
+        text: Constat
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
+
+
+
