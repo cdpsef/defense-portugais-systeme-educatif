@@ -6,9 +6,11 @@ contactez-nous : portugais_collectifna@proton.me
 
 [Actualités](news.qmd){.btn .btn-primary}
 
-[Le constat](constat.qmd){.btn .btn-outline-primary}
+[Le constat](constat.qmd){.btn .btn-primary}
 
 [Actions](actions.qmd){.btn .btn-primary}
+
+[Où étudier le portugais](ou.qmd){.btn .btn-primary}
 
 [Nous contacter et nous rejoindre](autour.qmd){.btn .btn-outline-primary}
 

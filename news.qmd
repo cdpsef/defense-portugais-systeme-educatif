@@ -1,6 +1,5 @@
 ---
 title: "Actualités"
-format: html
 ---
 
 ## 2025

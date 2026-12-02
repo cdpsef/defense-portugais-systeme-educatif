@@ -16,6 +16,8 @@ website:
         text: Actions
       - href: constat.qmd
         text: Constat
+      - href: ou.qmd
+        text: Où étudier le portugais ?
 format:
   html:
     theme:

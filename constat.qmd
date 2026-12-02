@@ -33,6 +33,17 @@ fig = px.area(
     title="Évolution des effectifs d'élèves de portugais (France, 1998-2021)",
     labels={"periode": "Année scolaire", "effectifs": "Effectifs"}
 )
+fig.add_annotation(
+    text="Source : source DEPP",
+    xref="paper",
+    yref="paper",
+    x=1.0,
+    y=-0.25,
+    xanchor="right",
+    yanchor="top",
+    showarrow=False,
+    font={"size":9, "color":"gray"}
+)
 fig.update_layout(xaxis_tickangle=-50)
 fig.show()
 ```
