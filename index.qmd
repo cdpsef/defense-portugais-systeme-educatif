@@ -8,6 +8,8 @@ contactez-nous : portugais_collectifna@proton.me
 
 [Le constat](constat.qmd){.btn .btn-outline-primary}
 
-[Nous contacter et nous rejoindre](autour.qmd){.btn .btn-secondary}
+[Actions](actions.qmd){.btn .btn-primary}
+
+[Nous contacter et nous rejoindre](autour.qmd){.btn .btn-outline-primary}
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
