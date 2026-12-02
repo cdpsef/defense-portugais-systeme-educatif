@@ -5,10 +5,10 @@ title: "Le Collectif pour la défense de l'enseignement du portugais dans le sys
 Ceci est le site du collectif pour la défense de l'enseignement du portugais dans le système éducatif français
 contactez-nous : portugais_collectifna@proton.me
 
-[Actualités](actualites.qmd){.btn .btn-primary}
+[Actualités](news.qmd){.btn .btn-primary}
 
 [Le constat](constat.qmd){.btn .btn-outline-primary}
 
-[Nous contacter et nous rejoindre](contact.qmd){.btn .btn-secondary}
+[Nous contacter et nous rejoindre](autour.qmd){.btn .btn-secondary}
 
 To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
