@@ -4,6 +4,7 @@ format: html
 ---
 ## 2020 - L'enseignement du portugais en France
 L’enseignement du portugais à la Sorbonne a fêté son centenaire en 2019.
+
 L’inspectrice génerale soulignait au cours de cette commémoration que le portugais, grande langue internationale étaient appris, tous niveaux confondus (LVA, LVB, LVC) par 0,33% des élèves.
 
 ```{python}
