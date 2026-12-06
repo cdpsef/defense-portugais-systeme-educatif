@@ -2,17 +2,114 @@
 title: "Constat"
 format: html
 ---
-## 2020 - L'enseignement du portugais en France
-L’enseignement du portugais à la Sorbonne a fêté son centenaire en 2019.
 
-L’inspectrice génerale soulignait au cours de cette commémoration que le portugais, grande langue internationale étaient appris, tous niveaux confondus (LVA, LVB, LVC) par 0,33% des élèves.
+## 2026 - Le concours du CAPES n'est pas proposé
+La concours externe du CAPES de portugais est un des plus difficiles à obtenir parmi les langues de spécialité. Le taux de réussite (indicateur publié par l'Éducation Nationale pour estimer les chances d'obtenir un poste) était de 16,67% en 2025 et 13,79% en 2024, c-a-d que seulement **3 étudiants sur 20** ont une chance d'obtenir un poste.
+Malgré l'exigence du concours, la raréfaction des universités préparant les étudiants à ce concours, les candidats sont toujours présents et les postes sont toujours attribués.
+Ce n'est pas toujours le cas puisque un candidat en allemand avait 2 fois plus de chances d'obtenir un poste en 2025 et 5 fois plus chances en 2024 avec un taux de réussite de 69.03% ce qui signifie que 7 étudiants sur 10 ont une chance d'obtenir le CAPES d'allemand. Malgré les chances accrues d'obtenir un poste, le nombre de postes offert n'est pas entièrement pourvu.
+La situation est la même en anglais car 5 étudiants sur 10 ont une chance d'obtenir un poste et malgré tout la totalité des postes n'est pas attribuée.
+La situation s'est également vérifiée en 2024 en Espagnol.
+En portugais et en italien, 100 % des postes offerts sont pourvus mais le taux de sélectivité est très élevé : obtenir le concours demeure difficile. À l'inverse, d'autres langues affichent un taux de réussite supérieur tout en laissant des postes vacants.
+
+La question qui se pose donc est de savoir pourquoi le Portugais est la seule langue, parmi les langues de spécialité, à ne pas proposer un concours de CAPES externe en 2026 et 2027.
 
 ```{python}
 #| echo: false
 import pandas as pd
+import plotly.graph_objects as go
 
-df = pd.read_csv("langues_pourcentage.csv", sep=",")
-df
+# Lecture du CSV avec séparateur ';' et virgule décimale ','
+df = pd.read_csv(
+    "selectivite_langues.csv",
+    sep=";",
+    decimal=",",
+    skipinitialspace=True
+)
+
+# Nettoyage des noms de colonnes et des valeurs
+df.columns = [c.strip() for c in df.columns]
+df["langues"] = df["langues"].astype(str).str.strip().str.capitalize()
+df["taux de sélectivité"] = pd.to_numeric(df["taux de sélectivité"], errors="coerce")
+df = df.dropna(subset=["taux de sélectivité"])
+
+# Ordre du bas vers le haut : Allemand en bas -> Italien en haut (pyramide)
+df = df.sort_values("taux de sélectivité", ascending=False)
+
+couleurs = {
+    "Italien": "#B81D24",
+    "Portugais": "#D95F02",
+    "Espagnol": "#7FA6D6",
+    "Anglais": "#4A7EBB",
+    "Allemand": "#2F5597",
+}
+
+couverture = {
+    "Italien": "100 % des postes pourvus",
+    "Portugais": "100 % des postes pourvus",
+    "Espagnol": "Couverture quasi complète",
+    "Anglais": "Couverture partielle",
+    "Allemand": "Couverture partielle",
+}
+
+langues_ordonnees = df["langues"].tolist()
+taux_ordonnes = df["taux de sélectivité"].astype(float).tolist()
+espaces_gauche = [(100.0 - t) / 2.0 for t in taux_ordonnes]
+
+fig = go.Figure()
+
+# 1. Barre transparente pour pousser chaque langue vers le centre
+fig.add_trace(go.Bar(
+    name="Espace",
+    y=langues_ordonnees,
+    x=espaces_gauche,
+    orientation="h",
+    marker={"color": "rgba(0,0,0,0)"},
+    hoverinfo="skip",
+    showlegend=False
+))
+
+# 2. Une barre visible par langue (une ligne par langue -> vraie pyramide)
+for langue, taux in zip(langues_ordonnees, taux_ordonnes):
+    fig.add_trace(go.Bar(
+        name=langue,
+        y=[langue],
+        x=[taux],
+        orientation="h",
+        marker={"color": couleurs.get(langue, "#4A7EBB")},
+        text=[f"{taux:.2f} %".replace(".", ",")],
+        textposition="inside",
+        insidetextanchor="middle",
+        textfont={"color": "white", "size": 12, "family": "Arial"},
+        customdata=[couverture.get(langue, "")],
+        hovertemplate=(
+            f"<b>{langue}</b><br>"
+            "Taux de sélectivité : %{x:.2f} %<br>"
+            "%{customdata}<extra></extra>"
+        ),
+        showlegend=True
+    ))
+
+fig.update_layout(
+    barmode="stack",
+    title="Taux de sélectivité par langue (100 % des postes pourvus en portugais et italien)",
+    xaxis={
+        "title": "Taux de sélectivité (%)",
+        "range": [0, 100],
+        "ticksuffix": " %",
+        "showgrid": True,
+        "gridcolor": "#E5E5E5"
+    },
+    yaxis={
+        "title": "Taux de sélectivité",
+        "showgrid": False
+    },
+    plot_bgcolor="white",
+    paper_bgcolor="white",
+    legend={"title": "Langues", "orientation": "v", "yanchor": "middle", "y": 0.5},
+    margin={"l": 140, "r": 40, "t": 60, "b": 50}
+)
+
+fig.show()
 ```
 
 ## Progression des effectifs entre 1998 et 2020

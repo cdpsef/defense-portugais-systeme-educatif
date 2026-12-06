@@ -1,0 +1,98 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "---\n",
+        "title: \"Constat\"\n",
+        "format: html\n",
+        "---\n",
+        "\n",
+        "## 2026 - Le concours du CAPES n'est pas proposé\n",
+        "La concours externe du CAPES de portugais est un des plus difficiles à obtenir parmi les langues de spécialité. Le taux de réussite (indicateur publié par l'Éducation Nationale pour estimer les chances d'obtenir un poste) était de 16,67% en 2025 et 13,79% en 2024, c-a-d que seulement **3 étudiants sur 20** ont une chance d'obtenir un poste.\n",
+        "Malgré l'exigence du concours, la raréfaction des universités préparant les étudiants à ce concours, les candidats sont toujours présents et les postes sont toujours attribués.\n",
+        "Ce n'est pas toujours le cas puisque un candidat en allemand avait 2 fois plus de chances d'obtenir un poste en 2025 et 5 fois plus chances en 2024 avec un taux de réussite de 69.03% ce qui signifie que 7 étudiants sur 10 ont une chance d'obtenir le CAPES d'allemand. Malgré les chances accrues d'obtenir un poste, le nombre de postes offert n'est pas entièrement pourvu.\n",
+        "La situation est la même en anglais car 5 étudiants sur 10 ont une chance d'obtenir un poste et malgré tout la totalité des postes n'est pas attribuée.\n",
+        "La situation s'est également vérifiée en 2024 en Espagnol.\n",
+        "\n",
+        "La question qui pose donc est de savoir pourquoi le Portugais est la seule langue, parmi les langues de spécialité, à ne pas proposer un concours de CAPES externe en 2026 et 2027.\n",
+        "\n",
+        "\n",
+        "## 2020 - L'enseignement du portugais en France\n",
+        "L’enseignement du portugais à la Sorbonne a fêté son centenaire en 2019.\n",
+        "\n",
+        "L’inspectrice génerale soulignait au cours de cette commémoration que le portugais, grande langue internationale étaient appris, tous niveaux confondus (LVA, LVB, LVC) par 0,33% des élèves."
+      ],
+      "id": "1a4aab05"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "import pandas as pd\n",
+        "\n",
+        "df = pd.read_csv(\"langues_pourcentage.csv\", sep=\",\")\n",
+        "df"
+      ],
+      "id": "94dec28a",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "## Progression des effectifs entre 1998 et 2020\n",
+        "L’évolution des effectifs a presque triplé en 20 ans malgré la suspension des concours de portugais et le peu de postes concédés."
+      ],
+      "id": "b61801e0"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "#| echo: false\n",
+        "import pandas as pd\n",
+        "import plotly.express as px\n",
+        "\n",
+        "df = pd.read_csv(\"Progression_effectifs_pt_1998_2020.csv\")\n",
+        "\n",
+        "fig = px.area(\n",
+        "    df,\n",
+        "    x=\"periode\",\n",
+        "    y=\"effectifs de portugais dans le secondaire\",\n",
+        "    markers=True,\n",
+        "    title=\"Évolution des effectifs d'élèves de portugais (France, 1998-2021)\",\n",
+        "    labels={\"periode\": \"Année scolaire\", \"effectifs\": \"Effectifs\"}\n",
+        ")\n",
+        "fig.update_layout(xaxis_tickangle=-50)\n",
+        "fig.show()"
+      ],
+      "id": "5fcada73",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "::: {#id .small}\n",
+        "*Source DEPP*\n",
+        ":::\n"
+      ],
+      "id": "74a04ab3"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "t:\\Biblioteca\\Documents _PRIV\\PORTUGAIS\\Collectif\\python_collectif\\collectif_site\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
