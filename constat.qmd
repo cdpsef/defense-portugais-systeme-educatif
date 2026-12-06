@@ -4,8 +4,10 @@ format: html
 ---
 
 ## 2026 - Le concours du CAPES n'est pas proposé
-La concours externe du CAPES de portugais est un des plus difficiles à obtenir parmi les langues de spécialité. Le taux de réussite (indicateur publié par l'Éducation Nationale pour estimer les chances d'obtenir un poste) était de 16,67% en 2025 et 13,79% en 2024, c-a-d que seulement **3 candidats sur 20** ont une chance d'obtenir un poste.
+Le concours externe du CAPES de portugais est un des plus difficiles à obtenir parmi les langues de spécialité. Le taux de réussite (indicateur publié par l'Éducation Nationale pour estimer les chances d'obtenir un poste) était de 16,67% en 2025 et 13,79% en 2024, c-a-d que seulement **3 candidats sur 20** ont une chance d'obtenir un poste.
+
 Malgré l'exigence du concours, la raréfaction des universités préparant les candidats à ce concours, les candidats sont toujours présents et les postes sont toujours attribués.
+
 Ce n'est pas toujours le cas puisque un candidat en allemand avait 2 fois plus de chances d'obtenir un poste en 2025 et 5 fois plus chances en 2024 avec un taux de réussite de 69.03% ce qui signifie que 7 candidats sur 10 ont une chance d'obtenir le CAPES d'allemand. Malgré les chances accrues d'obtenir un poste, le nombre de postes offert n'est pas entièrement pourvu.
 La situation est la même en anglais car 5 candidats sur 10 ont une chance d'obtenir un poste et malgré tout la totalité des postes n'est pas attribuée.
 La situation s'est également vérifiée en 2024 en Espagnol.
@@ -91,7 +93,7 @@ for langue, taux in zip(langues_ordonnees, taux_ordonnes):
 
 fig.update_layout(
     barmode="stack",
-    title="Taux de sélectivité par langue (100 % des postes pourvus en portugais et italien)",
+    title="Moyenne du taux de sélectivité par langue de 2015 à 2025",
     xaxis={
         "title": "Taux de sélectivité (%)",
         "range": [0, 100],
